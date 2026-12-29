@@ -1,4 +1,4 @@
-#include <iostream>
+/*#include <iostream>
 using namespace std;
 
 
@@ -9,9 +9,7 @@ int main(){
     cin >> n >> a ; 
     
     int accounts[n][a];
-    int arr[n] ;
     int maximum =0 ;
-    int person ;
     
     for(int i = 0 ; i < n ; i++)
     {
@@ -21,13 +19,34 @@ int main(){
         {
             sum += accounts[i][j]; 
         }
-        arr[i] = sum ;
-        if(maximum > 0){
+        
+        if(maximum < sum){
             maximum = sum ;
-            person = i; 
+           
         }
     } 
     
-    cout << "the person" << person << "with wealth "<<  maximum <<endl ;
+    cout << "max wealth "<<  maximum << endl ;
  
-}
+}*/
+
+class Solution {
+public:
+    int maximumWealth(vector<vector<int>>& accounts) {
+        int maximum = 0;
+
+        for (int i = 0; i < accounts.size(); i++) {
+            int sum = 0;
+
+            for (int j = 0; j < accounts[i].size(); j++) {
+                sum += accounts[i][j];
+            }
+
+            if (sum > maximum) {
+                maximum = sum;
+            }
+        }
+
+        return maximum;
+    }
+};
